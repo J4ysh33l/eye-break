@@ -39,6 +39,22 @@ Nothing else has to be installed: the build uses the C# compiler that comes with
 
 This copies the app to an `EyeBreak` folder in your user folder, adds it to the Start menu and opens it.
 
+### Mini version, short enough to type by hand
+
+[`EyeBreakMini.cs`](EyeBreakMini.cs) has the same reminders in one 92-line file: a plain window, no settings page, and **×** quits it. On a work computer, ask your IT team first.
+
+1. Type the code into Notepad and save it as `EyeBreakMini.cs`, with **Save as type** set to **All files**.
+2. Open that folder in File Explorer, type `cmd` in the address bar and press Enter.
+3. Run this on one line. If there is a typo, it shows the line number.
+
+   ```bat
+   C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe EyeBreakMini.cs
+   ```
+
+4. Double-click the new `EyeBreakMini.exe`.
+
+To change the times, edit the numbers at the top of the file and repeat step 3.
+
 ## Good to know
 
 - **×** hides the widget; reminders keep running. To quit, right-click the icon near the clock and choose **Quit**.
@@ -58,6 +74,7 @@ Turn off **Start with Windows**, quit the app, then delete `EyeBreak.exe` and `s
 | `Widget.xaml`, `Widget.cs` | The window, tray icon and Shift+Z |
 | `Settings.cs`, `Autostart.cs` | Saved choices and starting with Windows |
 | `Tests.cs` | Tests, run by `build.cmd` |
+| `EyeBreakMini.cs` | The separate one-file mini version |
 | `make-icon.ps1` | Draws the logo |
 
 `EyeBreak.exe --demo` turns every minute into a second, to see the reminders without waiting.
