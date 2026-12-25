@@ -17,7 +17,17 @@ You can change the times in the settings. Reminders never take over your keyboar
 
 ## Install
 
-You need 64-bit Windows 10 or 11. Nothing else has to be installed: the build uses the C# compiler that comes with Windows.
+You need 64-bit Windows 10 or 11.
+
+1. [Download EyeBreak.exe](https://github.com/J4ysh33l/eye-break/releases/latest/download/EyeBreak.exe).
+2. Move it to a folder you will keep, such as Documents, and double-click it.
+3. To open it at every sign-in, turn on **Start with Windows** in the settings (the gear icon).
+
+Windows may say "Windows protected your PC", because the app is not signed with a paid certificate. If you trust this download, choose **More info > Run anyway**. You can also build the app yourself.
+
+### Build it yourself
+
+Nothing else has to be installed: the build uses the C# compiler that comes with Windows.
 
 1. On this page, choose **Code > Download ZIP** and extract it.
 2. Double-click `build.cmd`. It runs the tests and creates `EyeBreak.exe`.
@@ -27,9 +37,7 @@ You need 64-bit Windows 10 or 11. Nothing else has to be installed: the build us
    powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
 
-This copies the app to an `EyeBreak` folder in your user folder, adds it to the Start menu and opens it. To open it at every sign-in, turn on **Start with Windows** in the settings.
-
-You can also skip step 3 and run `EyeBreak.exe` from any folder you like.
+This copies the app to an `EyeBreak` folder in your user folder, adds it to the Start menu and opens it.
 
 ## Good to know
 
@@ -40,7 +48,7 @@ You can also skip step 3 and run `EyeBreak.exe` from any folder you like.
 
 ## Uninstall
 
-Turn off **Start with Windows**, quit the app, then delete the `EyeBreak` folder in your user folder and the Start menu shortcut.
+Turn off **Start with Windows**, quit the app, then delete `EyeBreak.exe` and `settings.xml`. If you used `install.ps1`, delete the `EyeBreak` folder in your user folder and the Start menu shortcut.
 
 ## For developers
 
