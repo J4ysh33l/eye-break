@@ -1,0 +1,2 @@
+# Windows batch files need Windows line endings, also in the ZIP download.
+*.cmd text eol=crlf

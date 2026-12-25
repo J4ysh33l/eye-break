@@ -1,0 +1,55 @@
+<img src="logo.png" width="96" alt="Eye Break logo: an eye with a clock face as its pupil">
+
+# Eye Break
+
+A small Windows widget that reminds you to rest your eyes and to move.
+
+- **Every 20 minutes:** look away from the screen for 20 seconds. Press **Shift+Z** to start the countdown. A sound tells you when to look back.
+- **Every 2 hours:** take a sip of water or walk a bit.
+
+You can change the times in the settings. Reminders never take over your keyboard while you type.
+
+<p>
+  <img src="screenshots/timer.png" width="250" alt="Widget counting down to the next eye break">
+  <img src="screenshots/break.png" width="250" alt="Reminder to rest your eyes, with a Start button">
+  <img src="screenshots/settings.png" width="250" alt="Settings for break times, sound and starting with Windows">
+</p>
+
+## Install
+
+You need 64-bit Windows 10 or 11. Nothing else has to be installed: the build uses the C# compiler that comes with Windows.
+
+1. On this page, choose **Code > Download ZIP** and extract it.
+2. Double-click `build.cmd`. It runs the tests and creates `EyeBreak.exe`.
+3. Open PowerShell in that folder and run:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
+   ```
+
+This copies the app to an `EyeBreak` folder in your user folder, adds it to the Start menu and opens it. To open it at every sign-in, turn on **Start with Windows** in the settings.
+
+You can also skip step 3 and run `EyeBreak.exe` from any folder you like.
+
+## Good to know
+
+- **×** hides the widget; reminders keep running. To quit, right-click the icon near the clock and choose **Quit**.
+- Shift+Z belongs to the app only while a reminder is waiting for you.
+- The timers pause while the PC sleeps.
+- The app never goes online. Your settings stay in `settings.xml` next to the app.
+
+## Uninstall
+
+Turn off **Start with Windows**, quit the app, then delete the `EyeBreak` folder in your user folder and the Start menu shortcut.
+
+## For developers
+
+| File | Job |
+|---|---|
+| `BreakSchedule.cs` | Decides when each break is due |
+| `Widget.xaml`, `Widget.cs` | The window, tray icon and Shift+Z |
+| `Settings.cs`, `Autostart.cs` | Saved choices and starting with Windows |
+| `Tests.cs` | Tests, run by `build.cmd` |
+| `make-icon.ps1` | Draws the logo |
+
+`EyeBreak.exe --demo` turns every minute into a second, to see the reminders without waiting.
